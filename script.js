@@ -51,6 +51,10 @@ function checkWin() {
   return null;
 }
 
+function checkDraw() {
+  return board.every((cell) => cell !== null);
+}
+
 function handleCellClick(event) {
   const cell = event.currentTarget;
   const index = Number(cell.dataset.index);
