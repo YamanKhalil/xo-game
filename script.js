@@ -102,3 +102,25 @@ function updateScoreboard() {
   scoreOEl.textContent = scores.O;
   scoreDrawEl.textContent = scores.draw;
 }
+
+function restartRound() {
+  board = Array(9).fill(null);
+  currentPlayer = "X";
+  gameActive = true;
+
+  cells.forEach((cell) => {
+    cell.textContent = "";
+    cell.classList.remove("x", "o", "winning");
+  });
+
+  updateStatus("Player X's turn");
+}
+
+function resetScores() {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScoreboard();
+  restartRound();
+}
+
+restartBtn.addEventListener("click", restartRound);
+resetScoresBtn.addEventListener("click", resetScores);
