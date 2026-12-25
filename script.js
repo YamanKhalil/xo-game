@@ -30,3 +30,31 @@ const WINNING_COMBINATIONS = [
 function updateStatus(message) {
   statusEl.textContent = message;
 }
+
+function renderCell(index, player) {
+  const cell = cells[index];
+  cell.textContent = player;
+  cell.classList.add(player.toLowerCase());
+}
+
+function switchPlayer() {
+  currentPlayer = currentPlayer === "X" ? "O" : "X";
+  updateStatus(`Player ${currentPlayer}'s turn`);
+}
+
+function handleCellClick(event) {
+  const cell = event.currentTarget;
+  const index = Number(cell.dataset.index);
+
+  if (!gameActive) {
+    return;
+  }
+
+  board[index] = currentPlayer;
+  renderCell(index, currentPlayer);
+  switchPlayer();
+}
+
+cells.forEach((cell) => {
+  cell.addEventListener("click", handleCellClick);
+});
