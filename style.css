@@ -1,0 +1,17 @@
+@media (max-width: 420px) {
+  .app {
+    padding: 18px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .cell {
+    font-size: 2rem;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+}
