@@ -46,7 +46,7 @@ function handleCellClick(event) {
   const cell = event.currentTarget;
   const index = Number(cell.dataset.index);
 
-  if (!gameActive) {
+  if (!gameActive || board[index] !== null) {
     return;
   }
 
