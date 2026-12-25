@@ -75,12 +75,16 @@ function handleCellClick(event) {
   const winningCombo = checkWin();
   if (winningCombo) {
     highlightWinningCells(winningCombo);
+    scores[currentPlayer] += 1;
+    updateScoreboard();
     updateStatus(`Player ${currentPlayer} wins!`);
     gameActive = false;
     return;
   }
 
   if (checkDraw()) {
+    scores.draw += 1;
+    updateScoreboard();
     updateStatus("It's a draw!");
     gameActive = false;
     return;
