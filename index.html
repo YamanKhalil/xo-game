@@ -9,6 +9,24 @@
 <body>
   <main class="app">
     <h1>Tic-Tac-Toe (XO)</h1>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-box">
+        <span>Player X</span>
+        <strong id="score-x">0</strong>
+      </div>
+      <div class="score-box">
+        <span>Draws</span>
+        <strong id="score-draw">0</strong>
+      </div>
+      <div class="score-box">
+        <span>Player O</span>
+        <strong id="score-o">0</strong>
+      </div>
+    </section>
+
+    <p id="status" class="status" aria-live="polite">Player X's turn</p>
+
     <div class="board" role="grid" aria-label="Tic-Tac-Toe Board">
       <button class="cell" data-index="0" aria-label="Cell 1"></button>
       <button class="cell" data-index="1" aria-label="Cell 2"></button>
@@ -19,6 +37,11 @@
       <button class="cell" data-index="6" aria-label="Cell 7"></button>
       <button class="cell" data-index="7" aria-label="Cell 8"></button>
       <button class="cell" data-index="8" aria-label="Cell 9"></button>
+    </div>
+
+    <div class="controls">
+      <button id="restart-btn" type="button">Restart Round</button>
+      <button id="reset-scores-btn" type="button">Reset Scores</button>
     </div>
   </main>
   <script src="script.js"></script>
