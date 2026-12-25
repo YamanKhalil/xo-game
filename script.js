@@ -55,6 +55,12 @@ function checkDraw() {
   return board.every((cell) => cell !== null);
 }
 
+function highlightWinningCells(combo) {
+  combo.forEach((index) => {
+    cells[index].classList.add("winning");
+  });
+}
+
 function handleCellClick(event) {
   const cell = event.currentTarget;
   const index = Number(cell.dataset.index);
@@ -65,6 +71,21 @@ function handleCellClick(event) {
 
   board[index] = currentPlayer;
   renderCell(index, currentPlayer);
+
+  const winningCombo = checkWin();
+  if (winningCombo) {
+    highlightWinningCells(winningCombo);
+    updateStatus(`Player ${currentPlayer} wins!`);
+    gameActive = false;
+    return;
+  }
+
+  if (checkDraw()) {
+    updateStatus("It's a draw!");
+    gameActive = false;
+    return;
+  }
+
   switchPlayer();
 }
 
