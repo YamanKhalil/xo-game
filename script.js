@@ -75,12 +75,16 @@ function handleCellClick(event) {
   const winningCombo = checkWin();
   if (winningCombo) {
     highlightWinningCells(winningCombo);
+    scores[currentPlayer] += 1;
+    updateScoreboard();
     updateStatus(`Player ${currentPlayer} wins!`);
     gameActive = false;
     return;
   }
 
   if (checkDraw()) {
+    scores.draw += 1;
+    updateScoreboard();
     updateStatus("It's a draw!");
     gameActive = false;
     return;
@@ -92,3 +96,31 @@ function handleCellClick(event) {
 cells.forEach((cell) => {
   cell.addEventListener("click", handleCellClick);
 });
+
+function updateScoreboard() {
+  scoreXEl.textContent = scores.X;
+  scoreOEl.textContent = scores.O;
+  scoreDrawEl.textContent = scores.draw;
+}
+
+function restartRound() {
+  board = Array(9).fill(null);
+  currentPlayer = "X";
+  gameActive = true;
+
+  cells.forEach((cell) => {
+    cell.textContent = "";
+    cell.classList.remove("x", "o", "winning");
+  });
+
+  updateStatus("Player X's turn");
+}
+
+function resetScores() {
+  scores = { X: 0, O: 0, draw: 0 };
+  updateScoreboard();
+  restartRound();
+}
+
+restartBtn.addEventListener("click", restartRound);
+resetScoresBtn.addEventListener("click", resetScores);
