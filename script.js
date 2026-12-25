@@ -92,3 +92,9 @@ function handleCellClick(event) {
 cells.forEach((cell) => {
   cell.addEventListener("click", handleCellClick);
 });
+
+function updateScoreboard() {
+  scoreXEl.textContent = scores.X;
+  scoreOEl.textContent = scores.O;
+  scoreDrawEl.textContent = scores.draw;
+}
