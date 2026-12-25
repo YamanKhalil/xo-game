@@ -42,6 +42,15 @@ function switchPlayer() {
   updateStatus(`Player ${currentPlayer}'s turn`);
 }
 
+function checkWin() {
+  for (const [a, b, c] of WINNING_COMBINATIONS) {
+    if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+      return [a, b, c];
+    }
+  }
+  return null;
+}
+
 function handleCellClick(event) {
   const cell = event.currentTarget;
   const index = Number(cell.dataset.index);
